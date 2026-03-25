@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Talent Edit — Talent Strategy Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FFFFFF; --bg2: #F4F2FA;
+    --ink: #16112B; --ink2: #5C5676; --ink3: #9B96B0;
+    --accent: #7C3AED; --accent2: #5B21B6;
+    --border: rgba(124,58,237,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --max: 1100px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+  nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(255,255,255,0.93); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
+  .nav-logo { font-family: var(--serif); font-size: 18px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; align-items: center; list-style: none; }
+  .nav-links a { font-size: 14px; color: var(--ink2); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  .btn { display: inline-block; padding: 10px 22px; background: var(--ink); color: #fff !important; border-radius: 6px; font-size: 14px !important; font-weight: 500 !important; text-decoration: none; transition: background 0.2s, transform 0.15s; border: none; cursor: pointer; }
+  .btn:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-accent { background: var(--accent); }
+  .btn-accent:hover { background: var(--accent2); }
+  .btn-ghost { background: transparent; color: var(--ink) !important; border: 1px solid rgba(22,17,43,0.18); }
+  .btn-ghost:hover { background: var(--bg2); transform: none; }
+  .btn-lg { padding: 14px 32px; font-size: 15px !important; }
+  .btn-sm { padding: 8px 16px; font-size: 13px !important; }
+
+  section { padding: 96px 48px; }
+  .container { max-width: var(--max); margin: 0 auto; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--accent); flex-shrink: 0; }
+  h2.sh { font-family: var(--serif); font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 16px; }
+  h2.sh em { font-style: italic; color: var(--accent); }
+  p.ss { font-size: 17px; font-weight: 300; color: var(--ink2); max-width: 540px; line-height: 1.7; margin-bottom: 52px; }
+
+  /* ABOUT */
+  .about-section { padding-bottom: 0; }
+  .about-inner { max-width: var(--max); margin: 0 auto; padding: 0 48px 88px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 80px; align-items: center; }
+  .about-h1 { font-family: var(--serif); font-size: clamp(40px, 5vw, 66px); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 28px; }
+  .about-h1 em { font-style: italic; color: var(--accent); }
+  .about-body { font-size: 17px; font-weight: 300; color: var(--ink2); line-height: 1.8; margin-bottom: 40px; }
+  .about-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .about-right { display: flex; flex-direction: column; gap: 14px; }
+  .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(124,58,237,0.10); }
+  .stat-num { font-family: var(--serif); font-size: 38px; line-height: 1; letter-spacing: -0.03em; margin-bottom: 4px; }
+  .stat-label { font-size: 14px; color: var(--ink2); }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* LOGOS */
+  .logos-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 22px 48px; display: flex; align-items: center; gap: 16px; background: var(--bg2); }
+  .logos-bar-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); font-weight: 500; white-space: nowrap; margin-right: 16px; }
+  .logo-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .logo-chip { font-size: 13px; font-weight: 500; color: var(--ink2); border: 1px solid var(--border); border-radius: 99px; padding: 5px 14px; background: white; }
+
+  /* OUTCOME */
+  .outcome-section { background: var(--ink); }
+  .outcome-section .eyebrow { color: rgba(167,139,250,0.85); }
+  .outcome-section .eyebrow::before { background: rgba(167,139,250,0.85); }
+  .outcome-section h2.sh { color: white; }
+  .outcome-section h2.sh em { color: rgba(255,255,255,0.38); }
+  .outcome-section p.ss { color: rgba(255,255,255,0.4); }
+  .outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,0.05); }
+  .oc { padding: 40px 34px; }
+  .oc.pain { background: rgba(239,68,68,0.06); }
+  .oc.bridge { background: rgba(124,58,237,0.1); }
+  .oc.result { background: rgba(16,185,129,0.07); }
+  .oc-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; margin-bottom: 28px; }
+  .oc.pain .oc-label { color: rgba(252,165,165,0.7); }
+  .oc.bridge .oc-label { color: rgba(167,139,250,0.8); }
+  .oc.result .oc-label { color: rgba(110,231,183,0.8); }
+  .oi { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .oi:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .oi-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .oc.pain .oi-title { color: rgba(254,202,202,0.85); }
+  .oc.bridge .oi-title { color: rgba(221,214,254,0.85); }
+  .oc.result .oi-title { color: rgba(167,243,208,0.85); }
+  .oi-desc { font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.35); }
+
+  /* SERVICES */
+  .services-section { background: var(--bg2); }
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .svc { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 36px 34px 28px; display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s; }
+  .svc:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(124,58,237,0.09); }
+  .svc-problem { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 18px; }
+  .svc-bar { width: 28px; height: 2px; background: var(--accent); margin-bottom: 18px; border-radius: 2px; }
+  .svc-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+  .svc-body { font-size: 15px; color: var(--ink2); line-height: 1.72; margin-bottom: 24px; flex: 1; }
+  .svc-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; border-top: 1px solid var(--border); gap: 12px; }
+  .svc-name { font-size: 12px; font-weight: 500; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .svc-price { font-size: 14px; font-weight: 500; color: var(--accent2); white-space: nowrap; }
+
+  /* STAGE */
+  .stage-section { background: var(--bg); }
+  .stage-tabs { display: flex; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 48px; }
+  .stab { flex: 1; padding: 20px 16px; background: transparent; border: none; border-right: 1px solid var(--border); color: var(--ink3); font-family: var(--sans); font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: center; line-height: 1.3; }
+  .stab:last-child { border-right: none; }
+  .stab:hover { background: var(--bg2); color: var(--ink); }
+  .stab.active { background: var(--accent); color: white; }
+  .stab small { display: block; font-size: 11px; opacity: 0.55; margin-bottom: 3px; letter-spacing: 0.06em; }
+  .stab.active small { opacity: 0.7; }
+  .sbody { display: none; }
+  .sbody.active { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .sl-tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+  .sl h3 { font-family: var(--serif); font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .sl h3 em { font-style: italic; color: var(--ink3); }
+  .sl-quote { font-size: 15px; color: var(--ink2); line-height: 1.72; margin-bottom: 28px; padding-left: 16px; border-left: 2px solid var(--border); font-style: italic; }
+  .sl-pains { display: flex; flex-direction: column; gap: 10px; }
+  .sl-pain { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--ink2); line-height: 1.55; }
+  .sl-pain::before { content: ''; display: block; flex-shrink: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.55; margin-top: 7px; }
+  .sr-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); font-weight: 500; margin-bottom: 16px; }
+  .sr-cards { display: flex; flex-direction: column; gap: 12px; }
+  .sr-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; transition: background 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .sr-card:hover { background: white; border-color: rgba(124,58,237,0.22); box-shadow: 0 4px 20px rgba(124,58,237,0.07); }
+  .sr-card-name { font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+  .sr-card-desc { font-size: 14px; color: var(--ink2); line-height: 1.62; }
+  .sr-card-price { font-size: 13px; color: var(--accent); font-weight: 500; margin-top: 10px; }
+
+  /* TESTIMONIALS */
+  .testi-section { background: var(--ink); }
+  .testi-section .eyebrow { color: rgba(167,139,250,0.85); }
+  .testi-section .eyebrow::before { background: rgba(167,139,250,0.85); }
+  .testi-section h2.sh { color: white; }
+  .testi-section p.ss { color: rgba(255,255,255,0.4); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tc { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; }
+  .tc-quote { font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.62; color: rgba(255,255,255,0.88); margin-bottom: 24px; flex: 1; }
+  .tc-name { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7); margin-bottom: 3px; }
+  .tc-role { font-size: 13px; color: rgba(255,255,255,0.33); }
+
+  /* RESOURCES */
+  .resources-section { background: var(--bg2); }
+  .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rc { background: white; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .rc:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(124,58,237,0.10); }
+  .rc-thumb { height: 110px; background: var(--bg2); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); }
+  .rc-icon { width: 46px; height: 46px; background: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .rc-icon svg { width: 22px; height: 22px; stroke: white; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rc-body { padding: 22px; }
+  .rc-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+  .rc-title { font-family: var(--serif); font-size: 18px; line-height: 1.25; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .rc-desc { font-size: 14px; color: var(--ink2); margin-bottom: 18px; line-height: 1.6; }
+  .rc-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+  .rc-price { font-size: 18px; font-weight: 500; }
+
+  /* CTA */
+  .cta-section { background: var(--bg); text-align: center; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .cta-note { font-size: 13px; color: var(--ink3); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: var(--serif); font-size: 16px; color: var(--ink); text-decoration: none; }
+  .footer-logo span { color: var(--accent); }
+  .footer-links { display: flex; gap: 22px; }
+  .footer-links a { font-size: 13px; color: var(--ink3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--ink); }
+  .footer-copy { font-size: 13px; color: var(--ink3); }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  .about-left > * { opacity:0; animation: fadeUp 0.55s ease forwards; }
+  .about-left > *:nth-child(1) { animation-delay:0.05s; }
+  .about-left > *:nth-child(2) { animation-delay:0.15s; }
+  .about-left > *:nth-child(3) { animation-delay:0.25s; }
+  .about-left > *:nth-child(4) { animation-delay:0.35s; }
+  .about-right { opacity:0; animation: fadeUp 0.55s 0.4s ease forwards; }
+
+  @media (max-width: 960px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .about-inner { grid-template-columns: 1fr; padding: 0 24px 64px; gap: 40px; }
+    .logos-bar { padding: 18px 24px; flex-wrap: wrap; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .outcome-grid { grid-template-columns: 1fr; }
+    .services-grid, .testi-grid, .res-grid { grid-template-columns: 1fr; }
+    .sbody.active { grid-template-columns: 1fr; gap: 32px; }
+    .stage-tabs { flex-direction: column; border-radius: 10px; }
+    .stab { border-right: none; border-bottom: 1px solid var(--border); }
+    .stab:last-child { border-bottom: none; }
+    footer { flex-direction: column; gap: 18px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">The Talent Edit<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#outcome">The outcome</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#stage">By stage</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#call" class="btn btn-accent">Book a call &rarr;</a></li>
+  </ul>
+</nav>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="eyebrow">Talent Acquisition Consulting &middot; North America</div>
+      <h1 class="about-h1">We turn hiring chaos into<br><em>a machine that scales.</em></h1>
+      <p class="about-body">We've spent a decade building talent functions at some of North America's fastest-growing startups — from the first engineering hire to the executive team that carries a company to Series B and beyond. Startups are our bread and butter. We know the pressure, the pace, and exactly what it takes to hire great people when everything is moving fast and the margin for error is slim.<br><br>The Talent Edit isn't a staffing agency. We're a hands-on talent strategy partner — embedded in your business, aligned to your outcomes, and obsessed with results. When you work with us, you're not buying hours. You're buying momentum.</p>
+      <div class="about-ctas">
+        <a href="#call" class="btn btn-accent btn-lg">Book a discovery call</a>
+        <a href="#services" class="btn btn-ghost btn-lg">See what we do</a>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years in TA across North America</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Hires across R&amp;D and GTM</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="font-size:26px;color:var(--accent)">Seed &rarr; Series B</div>
+        <div class="stat-label">The stages we know best — scrappy, high-growth, building from scratch</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="font-size:26px;">Technical &amp; GTM</div>
+        <div class="stat-label">Engineering, product, sales, marketing, and leadership — we recruit across all of it</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="logos-bar">
+  <span class="logos-bar-label">Experience at</span>
+  <div class="logo-chips">
+    <span class="logo-chip">Clio</span>
+    <span class="logo-chip">Relay Financial</span>
+    <span class="logo-chip">Prodigy Education</span>
+    <span class="logo-chip">Solink</span>
+    <span class="logo-chip">+ more</span>
+  </div>
+</div>
+
+<!-- THE OUTCOME -->
+<section class="outcome-section" id="outcome">
+  <div class="container">
+    <div class="eyebrow">The outcome</div>
+    <h2 class="sh">From where you are<br><em>to where you need to be.</em></h2>
+    <p class="ss">Every startup we work with comes to us overwhelmed. Every one of them leaves with a process that actually works.</p>
+    <div class="outcome-grid">
+      <div class="oc pain">
+        <div class="oc-label">Where you are</div>
+        <div class="oi"><div class="oi-title">Hiring is reactive, not strategic</div><div class="oi-desc">Roles open because someone quit or a board member asked. There's no plan — just a growing list of open reqs and a founder on LinkedIn at midnight.</div></div>
+        <div class="oi"><div class="oi-title">Candidates fall through the cracks</div><div class="oi-desc">Great people apply, move through two rounds, then ghost — or accept an offer elsewhere because your process took three weeks too long.</div></div>
+        <div class="oi"><div class="oi-title">Hiring managers aren't aligned</div><div class="oi-desc">Every interviewer runs a different process. Feedback is vague. Decisions take forever. And candidates feel it before you do.</div></div>
+        <div class="oi"><div class="oi-title">Your process doesn't scale</div><div class="oi-desc">What worked at 20 people is breaking at 60. No documentation, no structure, no visibility into what's working or why.</div></div>
+      </div>
+      <div class="oc bridge">
+        <div class="oc-label">What we do</div>
+        <div class="oi"><div class="oi-title">Build a hiring strategy, not just a pipeline</div><div class="oi-desc">We map your headcount to your business goals, prioritize ruthlessly, and build a recruiting motion that keeps pace with your growth.</div></div>
+        <div class="oi"><div class="oi-title">Own the candidate experience end to end</div><div class="oi-desc">We manage every touchpoint — from first outreach to offer close — so no candidate goes cold and every interaction reflects well on your brand.</div></div>
+        <div class="oi"><div class="oi-title">Align and train your hiring team</div><div class="oi-desc">We run structured hiring manager training and build the scorecards and rubrics that turn inconsistent interviews into decisive, fast ones.</div></div>
+        <div class="oi"><div class="oi-title">Build infrastructure that outlasts us</div><div class="oi-desc">Everything we build is documented and handed off. You don't become dependent on us — you become equipped to hire great people on your own.</div></div>
+      </div>
+      <div class="oc result">
+        <div class="oc-label">Where you end up</div>
+        <div class="oi"><div class="oi-title">A proactive, board-ready hiring plan</div><div class="oi-desc">You walk into your next investor update knowing exactly who you're hiring, when, and why — and with a process to back it up.</div></div>
+        <div class="oi"><div class="oi-title">Offer acceptance rates that move</div><div class="oi-desc">Faster, cleaner processes and compelling candidate experiences that actually close the people you want — not the people who were left.</div></div>
+        <div class="oi"><div class="oi-title">Hiring managers who know how to hire</div><div class="oi-desc">Consistent, structured, fast. Every interviewer running the same high-quality process — without you needing to babysit it.</div></div>
+        <div class="oi"><div class="oi-title">A machine that scales with you</div><div class="oi-desc">Documented playbooks, a properly configured ATS, and a recruiting function your first internal TA hire can step into and own from day one.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="eyebrow">Services offered</div>
+    <h2 class="sh">Recognize your<br><em>situation?</em></h2>
+    <p class="ss">We lead with the problem, not the product. Find the one that sounds most like your company right now.</p>
+    <div class="services-grid">
+      <div class="svc">
+        <div class="svc-problem">"We're burning through our raise on agency fees and still can't fill roles fast enough."</div>
+        <div class="svc-bar"></div>
+        <div class="svc-tag">What we do about it</div>
+        <p class="svc-body">We embed as your fractional TA partner — owning the full pipeline from sourcing strategy and job scoping to offer close. Senior recruiting expertise without the $150k full-time hire. We move fast, partner with your hiring managers, and build a process that outlasts the engagement.</p>
+        <div class="svc-foot"><span class="svc-name">Fractional TA Retainer</span><span class="svc-price">From $2,500 / month</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-problem">"We need a VP of Engineering and we cannot afford to get this wrong."</div>
+        <div class="svc-bar"></div>
+        <div class="svc-tag">What we do about it</div>
+        <p class="svc-body">We run a focused executive search for Director, VP, and C-suite roles. Deep market mapping, rigorous structured assessment, and a transparent process your board will trust. We've placed technical and GTM leaders at every stage — we know what good looks like.</p>
+        <div class="svc-foot"><span class="svc-name">Executive Search</span><span class="svc-price">From $2,500 / search</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-problem">"Our hiring managers give useless feedback and we keep losing candidates at final round."</div>
+        <div class="svc-bar"></div>
+        <div class="svc-tag">What we do about it</div>
+        <p class="svc-body">We run hands-on hiring manager training — live workshop or async — covering structured interviewing, calibration, real-time feedback, candidate experience, and how to close without overselling. Your team walks away running a decisive, consistent process every time.</p>
+        <div class="svc-foot"><span class="svc-name">Hiring Manager Training</span><span class="svc-price">From $500 / session</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-problem">"We set up Ashby but nobody uses it properly and our data is completely unreliable."</div>
+        <div class="svc-bar"></div>
+        <div class="svc-tag">What we do about it</div>
+        <p class="svc-body">We configure your Ashby instance properly — stages, scorecards, automations, reporting, and permissions — then train your team so it actually gets used. We've built Ashby processes from scratch at multiple high-growth companies. Most teams are fully operational within a week.</p>
+        <div class="svc-foot"><span class="svc-name">Ashby ATS Setup &amp; Training</span><span class="svc-price">From $1,500 / engagement</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-problem">"Top candidates keep choosing other offers. We think it's our brand but we don't know where to start."</div>
+        <div class="svc-bar"></div>
+        <div class="svc-tag">What we do about it</div>
+        <p class="svc-body">We build custom candidate landing pages for your key roles — designed to convert skeptical senior candidates who are doing their research. Real stories about the team, the challenge, the growth path. Most clients see a lift in offer acceptance on the very first hire using one.</p>
+        <div class="svc-foot"><span class="svc-name">Candidate Landing Pages</span><span class="svc-price">From $500 / page</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-problem">"We're about to double headcount and our current process will not survive it."</div>
+        <div class="svc-bar"></div>
+        <div class="svc-tag">What we do about it</div>
+        <p class="svc-body">We run a focused TA strategy audit — diagnosing exactly where your process breaks down and building a 90-day action plan to fix it before it becomes a crisis. A clear picture of what's working, what isn't, and a prioritized roadmap your team can execute with or without us.</p>
+        <div class="svc-foot"><span class="svc-name">TA Strategy Audit</span><span class="svc-price">From $2,500 · one-time</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BY STAGE -->
+<section class="stage-section" id="stage">
+  <div class="container">
+    <div class="eyebrow">Hiring needs by company stage</div>
+    <h2 class="sh">Where are you<br><em>right now?</em></h2>
+    <p class="ss">The hiring challenge shifts at every funding stage. Select yours to see what we focus on and how we can help.</p>
+    <div class="stage-tabs">
+      <button class="stab active" onclick="setStage(0)"><small>Stage 01</small>Seed</button>
+      <button class="stab" onclick="setStage(1)"><small>Stage 02</small>Series A</button>
+      <button class="stab" onclick="setStage(2)"><small>Stage 03</small>Series B</button>
+    </div>
+
+    <div class="sbody active" id="s0">
+      <div class="sl">
+        <div class="sl-tag">Seed &middot; Typically 5–20 people</div>
+        <h3>Every hire <em>is the company.</em></h3>
+        <p class="sl-quote">"We have $2M in the bank, five open roles, and the founder is running every interview. We need to move fast but we absolutely cannot hire the wrong person right now."</p>
+        <div class="sl-pains">
+          <div class="sl-pain">No formal process — recruiting is ad hoc and founder-led</div>
+          <div class="sl-pain">Shallow network means thin pipelines for the roles that matter most</div>
+          <div class="sl-pain">No ATS — tracking candidates in a spreadsheet and losing people</div>
+          <div class="sl-pain">Every role feels urgent and equally important</div>
+          <div class="sl-pain">Budget makes a full-time recruiter premature but the need is real</div>
+        </div>
+      </div>
+      <div class="sr">
+        <div class="sr-label">How we help at the Seed stage</div>
+        <div class="sr-cards">
+          <div class="sr-card"><div class="sr-card-name">Fractional TA Retainer</div><div class="sr-card-desc">We become your first recruiting function — building the process from scratch, running the pipelines, and making the foundational hires that define your culture.</div><div class="sr-card-price">From $2,500 / month</div></div>
+          <div class="sr-card"><div class="sr-card-name">Ashby ATS Setup &amp; Training</div><div class="sr-card-desc">Get off the spreadsheet before it costs you a hire. We configure Ashby correctly from day one so nothing falls through the cracks as you start moving fast.</div><div class="sr-card-price">From $1,500 · one-time</div></div>
+          <div class="sr-card"><div class="sr-card-name">TA Strategy Audit</div><div class="sr-card-desc">We map your headcount to your business goals, prioritize ruthlessly, and hand you a 90-day hiring plan that makes sense of the chaos before you burn runway on the wrong roles.</div><div class="sr-card-price">From $2,500 · one-time</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sbody" id="s1">
+      <div class="sl">
+        <div class="sl-tag">Series A &middot; Typically 20–80 people</div>
+        <h3>You're hiring fast. <em>Too fast for the process you have.</em></h3>
+        <p class="sl-quote">"We told the board we'd add 25 people this year. We have a good product and a good story — but we're losing candidates to bigger companies and our hiring managers are all doing something different."</p>
+        <div class="sl-pains">
+          <div class="sl-pain">10–20 open roles, thin pipelines, time-to-fill creeping past 60 days</div>
+          <div class="sl-pain">Hiring managers running inconsistent interviews with no shared rubric</div>
+          <div class="sl-pain">Losing finalists to competitors with slicker, faster processes</div>
+          <div class="sl-pain">No Head of TA yet — recruiting sits with People ops or the founder</div>
+          <div class="sl-pain">Candidates can't find compelling information about the role online</div>
+        </div>
+      </div>
+      <div class="sr">
+        <div class="sr-label">How we help at Series A</div>
+        <div class="sr-cards">
+          <div class="sr-card"><div class="sr-card-name">Fractional TA Retainer</div><div class="sr-card-desc">We absorb the volume — running parallel pipelines across R&amp;D and GTM without dropping quality. We've done this at Clio, Relay, and Prodigy. We know what Series A hiring at scale looks like.</div><div class="sr-card-price">From $2,500 / month</div></div>
+          <div class="sr-card"><div class="sr-card-name">Hiring Manager Training</div><div class="sr-card-desc">We align your hiring managers on a single structured process — fast feedback, clear evaluation criteria, and a consistent candidate experience that actually converts.</div><div class="sr-card-price">From $500 / session</div></div>
+          <div class="sr-card"><div class="sr-card-name">Candidate Landing Pages</div><div class="sr-card-desc">Senior candidates research you before they respond. We build role pages that tell the real story and convert the skeptics who'd otherwise go elsewhere.</div><div class="sr-card-price">From $500 / page</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sbody" id="s2">
+      <div class="sl">
+        <div class="sl-tag">Series B &middot; Typically 80–200 people</div>
+        <h3>Time to build a machine <em>that runs without you.</em></h3>
+        <p class="sl-quote">"We're about to triple headcount in 18 months. We have a People team but no real TA infrastructure — and we need exec hires, documented processes, and a first internal recruiter who can actually hit the ground running."</p>
+        <div class="sl-pains">
+          <div class="sl-pain">Recruiting is still People-team dependent — it won't survive what's coming</div>
+          <div class="sl-pain">Executive hires needed urgently: VP Eng, VP Sales, Head of Product</div>
+          <div class="sl-pain">No documented playbooks for sourcing, interviewing, or closing</div>
+          <div class="sl-pain">First internal recruiter coming — needs a real process to step into</div>
+          <div class="sl-pain">Board and investors want a credible talent strategy on the table</div>
+        </div>
+      </div>
+      <div class="sr">
+        <div class="sr-label">How we help at Series B</div>
+        <div class="sr-cards">
+          <div class="sr-card"><div class="sr-card-name">Executive Search</div><div class="sr-card-desc">We run dedicated searches for your VP and Director-level roles — deep market mapping, structured assessment, and a transparent process from first name to signed offer.</div><div class="sr-card-price">From $2,500 / search</div></div>
+          <div class="sr-card"><div class="sr-card-name">TA Strategy Audit</div><div class="sr-card-desc">We audit your entire talent function and deliver a 12-month TA roadmap — what to build, what to fix, and how to hand it to an internal team without losing momentum.</div><div class="sr-card-price">From $2,500 · one-time</div></div>
+          <div class="sr-card"><div class="sr-card-name">Fractional TA Retainer</div><div class="sr-card-desc">We bridge the gap — running the function while you build it out internally, then handing off with full documentation so your first recruiter steps into a machine, not a mess.</div><div class="sr-card-price">From $2,500 / month</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <div class="eyebrow">What clients say</div>
+    <h2 class="sh">Results that speak<br><em>for themselves.</em></h2>
+    <p class="ss">Replace these with real quotes from hiring managers, founders, and People leaders you've worked with.</p>
+    <div class="testi-grid">
+      <div class="tc">
+        <p class="tc-quote">"In three months we went from a chaotic, reactive hiring process to a machine. Every new hire came through a structured, fair process — and our quality of hire went up dramatically."</p>
+        <div><div class="tc-name">VP of Engineering</div><div class="tc-role">Series B SaaS &middot; 80 employees</div></div>
+      </div>
+      <div class="tc">
+        <p class="tc-quote">"The executive search was the most transparent process I've been through on either side of the table. We landed our Head of Sales in six weeks. Genuinely exceptional work."</p>
+        <div><div class="tc-name">CEO &amp; Co-founder</div><div class="tc-role">Fintech startup &middot; Series A</div></div>
+      </div>
+      <div class="tc">
+        <p class="tc-quote">"The TA audit alone was worth every dollar. We had no idea how much our hiring manager process was costing us in offer declines. The playbook they built has changed everything."</p>
+        <div><div class="tc-name">Head of People</div><div class="tc-role">EdTech company &middot; 120 employees</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources-section" id="resources">
+  <div class="container">
+    <div class="eyebrow">Resources</div>
+    <h2 class="sh">Practitioner-built tools<br><em>for hiring teams.</em></h2>
+    <p class="ss">No theory, no fluff — just the templates and guides we wish existed when we were in your seat.</p>
+    <div class="res-grid">
+      <div class="rc">
+        <div class="rc-thumb"><div class="rc-icon"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></div></div>
+        <div class="rc-body">
+          <div class="rc-tag">Template</div>
+          <div class="rc-title">Full-Cycle Interview Scorecard Kit</div>
+          <p class="rc-desc">Role-specific scorecards for engineering, sales, and leadership. Structured, bias-resistant, and ready to use in 15 minutes.</p>
+          <div class="rc-foot"><span class="rc-price">$250</span><a href="#" class="btn btn-sm">Get it &rarr;</a></div>
+        </div>
+      </div>
+      <div class="rc">
+        <div class="rc-thumb"><div class="rc-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div></div>
+        <div class="rc-body">
+          <div class="rc-tag">Playbook</div>
+          <div class="rc-title">Hiring Manager Enablement Playbook</div>
+          <p class="rc-desc">Train your hiring managers in under a day. Covers feedback, calibration, candidate experience, and offer negotiations.</p>
+          <div class="rc-foot"><span class="rc-price">$350</span><a href="#" class="btn btn-sm">Get it &rarr;</a></div>
+        </div>
+      </div>
+      <div class="rc">
+        <div class="rc-thumb"><div class="rc-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div></div>
+        <div class="rc-body">
+          <div class="rc-tag">Bundle</div>
+          <div class="rc-title">Series A TA Foundation Bundle</div>
+          <p class="rc-desc">Everything you need to build your first recruiting function: job architecture, sourcing templates, process docs, and a 90-day roadmap.</p>
+          <div class="rc-foot"><span class="rc-price">$599</span><a href="#" class="btn btn-accent btn-sm">Get it &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="call">
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">Let's talk</div>
+    <h2 class="sh" style="text-align:center;margin-bottom:16px;">Ready to build<br><em>something great?</em></h2>
+    <p class="ss" style="text-align:center;max-width:460px;margin:0 auto 40px;">Book a free 30-minute discovery call. No pitch, no pressure — just an honest conversation about where you are and what you need.</p>
+    <div class="cta-row">
+      <a href="https://calendly.com/yourusername" class="btn btn-accent btn-lg" target="_blank">Book a free discovery call &rarr;</a>
+      <a href="mailto:hello@thetalentedit.com" class="btn btn-ghost btn-lg">Or email us</a>
+    </div>
+    <p class="cta-note">We typically respond within one business day.</p>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="footer-logo">The Talent Edit<span>.</span></a>
+  <nav class="footer-links">
+    <a href="#about">About</a>
+    <a href="#outcome">The outcome</a>
+    <a href="#services">Services</a>
+    <a href="#stage">By stage</a>
+    <a href="#testimonials">Clients</a>
+    <a href="#resources">Resources</a>
+    <a href="#call">Contact</a>
+  </nav>
+  <span class="footer-copy">&copy; 2026 The Talent Edit Consulting.</span>
+</footer>
+
+<script>
+function setStage(n) {
+  document.querySelectorAll('.stab').forEach((b,i) => b.classList.toggle('active', i===n));
+  document.querySelectorAll('.sbody').forEach((p,i) => p.classList.toggle('active', i===n));
+}
+</script>
+</body>
+</html>
